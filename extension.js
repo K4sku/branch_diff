@@ -197,7 +197,7 @@ function collectFiles(node, model) {
 function activate(ctx) {
   const model = new Model(ctx);
   const provider = new Provider(model);
-  const view = vscode.window.createTreeView(VIEW_ID, { treeDataProvider: provider, showCollapseAll: true });
+  const view = vscode.window.createTreeView(VIEW_ID, { treeDataProvider: provider, showCollapseAll: true, canSelectMany: true });
   const sub = d => ctx.subscriptions.push(d);
   sub(view);
 
@@ -282,8 +282,11 @@ function activate(ctx) {
 
   reg('branchDiff.copyPath', n => vscode.env.clipboard.writeText(n.file.path));
 
-  reg('branchDiff.openAll', async node => {
-    const items = collectFiles(node, model);
+  reg('branchDiff.openAll', async (node, nodes) => {
+    const targets = nodes?.length ? nodes : view.selection;
+    const seen = new Set();
+    const items = (targets.length ? targets.flatMap(n => collectFiles(n, model)) : collectFiles(null, model))
+      .filter(({ repo, file }) => { const k = repo.root + '\0' + file.path; return !seen.has(k) && seen.add(k); });
     if (!items.length) return vscode.window.showInformationMessage('Branch Diff: no changes.');
     const resources = items.map(({ repo, file }) => [workingFileUri(repo, file), leftUri(repo, file), rightUri(repo, file)]);
     try {

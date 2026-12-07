@@ -2,7 +2,7 @@
   "name": "branch-diff",
   "displayName": "Branch Diff",
   "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "publisher": "K4sku",
   "license": "MIT",
   "engines": {
@@ -114,32 +114,32 @@
         {
           "command": "branchDiff.targetHead",
           "when": "view == branchDiff.changes && branchDiff.target != head",
-          "group": "navigation@2"
+          "group": "navigation@3"
         },
         {
           "command": "branchDiff.targetWorktree",
           "when": "view == branchDiff.changes && branchDiff.target == head",
-          "group": "navigation@2"
+          "group": "navigation@3"
         },
         {
           "command": "branchDiff.fetch",
           "when": "view == branchDiff.changes",
-          "group": "navigation@3"
+          "group": "navigation@4"
         },
         {
           "command": "branchDiff.viewAsTree",
           "when": "view == branchDiff.changes && !branchDiff.viewAsTree",
-          "group": "navigation@4"
+          "group": "navigation@5"
         },
         {
           "command": "branchDiff.viewAsList",
           "when": "view == branchDiff.changes && branchDiff.viewAsTree",
-          "group": "navigation@4"
+          "group": "navigation@5"
         },
         {
           "command": "branchDiff.refresh",
           "when": "view == branchDiff.changes",
-          "group": "navigation@5"
+          "group": "navigation@6"
         }
       ],
       "view/item/context": [
@@ -170,8 +170,8 @@
         },
         {
           "command": "branchDiff.openAll",
-          "when": "view == branchDiff.changes && viewItem =~ /^(folder|repo)$/",
-          "group": "1_open"
+          "when": "view == branchDiff.changes",
+          "group": "1_open@3"
         }
       ],
       "commandPalette": [
