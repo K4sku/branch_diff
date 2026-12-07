@@ -2,7 +2,7 @@
   "name": "branch-diff",
   "displayName": "Branch Diff",
   "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "K4sku",
   "license": "MIT",
   "engines": {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+- Default base is the remote's default branch (origin/HEAD), falling back to origin/main.
+- Fix: pressing Enter in "Compare Against…" after typing a ref no longer applies the merge-base row instead.
+
 ## 0.3.0
 - Multi-select in the changes view: "Open All Changes" opens only the selected files/folders, or everything when nothing is selected.
 - "Open All Changes" available in the context menu for files.
