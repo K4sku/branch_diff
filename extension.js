@@ -32,7 +32,8 @@ class Model {
     this._running = null;
     this._pending = false;
   }
-  get baseRef() { return this.ctx.workspaceState.get('baseRef') || cfg().get('baseRef', 'origin/main'); }
+  get defaultBase() { return cfg().get('baseRef') || this.detectedBase || 'origin/main'; }
+  get baseRef() { return this.ctx.workspaceState.get('baseRef') || this.defaultBase; }
   get mergeBase() {
     const v = this.ctx.workspaceState.get('mergeBase');
     return v === undefined ? cfg().get('compareMode', 'mergeBase') === 'mergeBase' : v;
@@ -46,6 +47,7 @@ class Model {
       do {
         this._pending = false;
         const roots = await findRepoRoots();
+        this.detectedBase = roots[0] && await lib.git(roots[0], ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']).then(s => s.trim(), () => null);
         const opts = { baseRef: this.baseRef, mergeBase: this.mergeBase, target: this.target, includeUntracked: cfg().get('includeUntracked', true) };
         this.repos = await Promise.all(roots.map(r => lib.loadRepo(r, opts)));
         this.loaded = true;
@@ -321,7 +323,7 @@ function activate(ctx) {
         }).filter(r => !r.name.endsWith('/HEAD'));
       } catch { /* ignore */ }
     }
-    const def = cfg().get('baseRef', 'origin/main');
+    const def = model.defaultBase;
     const cur = { ref: model.baseRef, mb: model.mergeBase };
     const isCur = (ref, mb) => ref === cur.ref && mb === cur.mb;
     const mbButton = { iconPath: new vscode.ThemeIcon('git-merge'), tooltip: 'Compare to merge-base with this branch' };
@@ -333,7 +335,7 @@ function activate(ctx) {
       ...mbTargets.map(r => ({
         label: `$(git-merge) merge-base with ${r}`,
         description: isCur(r, true) ? '● current' : 'only your changes, like a PR',
-        ref: r, mb: true, alwaysShow: true,
+        ref: r, mb: true,
       })),
       { label: 'Branch tips', kind: vscode.QuickPickItemKind.Separator },
       ...refs.map(r => ({

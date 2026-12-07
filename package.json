@@ -202,8 +202,8 @@
       "properties": {
         "branchDiff.baseRef": {
           "type": "string",
-          "default": "origin/main",
-          "description": "Default ref to compare against. Can be overridden per workspace with 'Change Base Ref…'."
+          "default": "",
+          "description": "Default ref to compare against. Empty = the remote's default branch (origin/HEAD), falling back to origin/main. Can be overridden per workspace with 'Change Base Ref…'."
         },
         "branchDiff.compareMode": {
           "type": "string",

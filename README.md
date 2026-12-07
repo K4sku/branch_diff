@@ -35,7 +35,7 @@ Compare your **working tree** to `origin/main` (or any ref) and see every change
 
 ## Settings
 
-- `branchDiff.baseRef`: default `origin/main`
+- `branchDiff.baseRef`: default is the remote's default branch (`origin/HEAD`), falling back to `origin/main`
 - `branchDiff.compareMode`: `mergeBase` | `direct` (the default for new workspaces)
 - `branchDiff.target`: `worktree` | `head`
 - `branchDiff.includeUntracked`: default `true`
