@@ -1,6 +1,12 @@
 # Branch Diff
 
-Compare your **working tree** to `origin/main` (or any ref) and see every changed file with its diff. It's like GitLens's "Search & Compare", but with no account and no paid tier.
+Compare your **working tree** to `origin/main` (or any ref) and see every changed file with its diff. No account and no paid tier.
+
+<img width="1260" height="802" alt="image" src="https://github.com/user-attachments/assets/ec5a2588-e0e8-46e5-9be3-7fbfc3004dcc" />
+<img width="1262" height="802" alt="image" src="https://github.com/user-attachments/assets/1969e432-2739-423d-9d57-4c523f9a70c9" />
+
+Video of functionalities (v 3.1)
+https://cap.cklos.com/s/w7qs0ckbc42e5v7
 
 ## What it does
 
