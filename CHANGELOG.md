@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.3.2
-- Renamed to Base Diff.
+- Renamed to Changeset View.
 - Added an extension icon.
 
 ## 0.3.1

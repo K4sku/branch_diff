@@ -235,7 +235,7 @@ function activate(ctx) {
   // Refresh plumbing: debounced, skipped while the view is hidden
   let dirty = false, timer;
   const doRefresh = () => vscode.window.withProgress({ location: { viewId: VIEW_ID } }, () => model.refresh())
-    .then(undefined, e => vscode.window.showErrorMessage(`Base Diff: ${e.message}`));
+    .then(undefined, e => vscode.window.showErrorMessage(`Changeset View: ${e.message}`));
   const schedule = () => {
     if (!view.visible) { dirty = true; return; }
     clearTimeout(timer);
@@ -289,12 +289,12 @@ function activate(ctx) {
     const seen = new Set();
     const items = (targets.length ? targets.flatMap(n => collectFiles(n, model)) : collectFiles(null, model))
       .filter(({ repo, file }) => { const k = repo.root + '\0' + file.path; return !seen.has(k) && seen.add(k); });
-    if (!items.length) return vscode.window.showInformationMessage('Base Diff: no changes.');
+    if (!items.length) return vscode.window.showInformationMessage('Changeset View: no changes.');
     const resources = items.map(({ repo, file }) => [workingFileUri(repo, file), leftUri(repo, file), rightUri(repo, file)]);
     try {
       await vscode.commands.executeCommand('vscode.changes', `Changes vs ${model.mergeBase ? `merge-base(${model.baseRef})` : model.baseRef}`, resources);
     } catch (e) {
-      vscode.window.showErrorMessage(`Base Diff: multi-diff editor unavailable (${e.message}).`);
+      vscode.window.showErrorMessage(`Changeset View: multi-diff editor unavailable (${e.message}).`);
     }
   });
 
@@ -348,7 +348,7 @@ function activate(ctx) {
     ];
 
     const qp = vscode.window.createQuickPick();
-    qp.title = 'Base Diff: compare against…';
+    qp.title = 'Changeset View: compare against…';
     qp.placeholder = 'Fuzzy-find a branch / tag (or type any ref or SHA). Merge icon = merge-base with it.';
     qp.matchOnDescription = true;
     qp.matchOnDetail = false;
@@ -372,14 +372,14 @@ function activate(ctx) {
 
   reg('branchDiff.fetch', async () => {
     const roots = await findRepoRoots();
-    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'Base Diff: fetching…' }, async () => {
+    await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'Changeset View: fetching…' }, async () => {
       for (const root of roots) {
         try {
           const remotes = (await lib.git(root, ['remote'])).split('\n').filter(Boolean);
           const remote = remotes.find(r => model.baseRef.startsWith(r + '/'));
           await lib.git(root, remote ? ['fetch', remote] : ['fetch', '--all']);
         } catch (e) {
-          vscode.window.showErrorMessage(`Base Diff: fetch failed in ${path.basename(root)}: ${e.message}`);
+          vscode.window.showErrorMessage(`Changeset View: fetch failed in ${path.basename(root)}: ${e.message}`);
         }
       }
     });
