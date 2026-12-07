@@ -29,11 +29,11 @@ jobs:
           fi
 
       - name: Package
-        run: npx -y @vscode/vsce package --allow-missing-repository -o branch-diff.vsix
+        run: npx -y @vscode/vsce package -o changeset-view.vsix
 
       - name: Publish to VS Code Marketplace
-        run: npx -y @vscode/vsce publish --oidc --packagePath branch-diff.vsix
+        run: npx -y @vscode/vsce publish --oidc --packagePath changeset-view.vsix
 
       - name: Publish to Open VSX (Cursor, VSCodium, …)
         if: env.OVSX_PAT != ''
-        run: npx -y ovsx publish branch-diff.vsix -p "$OVSX_PAT"
+        run: npx -y ovsx publish changeset-view.vsix -p "$OVSX_PAT"

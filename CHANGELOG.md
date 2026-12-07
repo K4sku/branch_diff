@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.3
+- Packaging: repository link on the Marketplace page; no stray files in the VSIX.
+
 ## 0.3.2
 - Renamed to Changeset View.
 - Added an extension icon.

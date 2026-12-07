@@ -2,10 +2,11 @@
   "name": "changeset-view",
   "displayName": "Changeset View",
   "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "publisher": "K4sku",
   "icon": "images/icon.png",
   "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/K4sku/branch_diff" },
   "engines": {
     "vscode": "^1.86.0"
   },
