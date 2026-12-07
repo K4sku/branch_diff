@@ -1,0 +1,52 @@
+# Branch Diff
+
+Compare your **working tree** to `origin/main` (or any ref) and see every changed file with its diff. It's like GitLens's "Search & Compare", but with no account and no paid tier.
+
+## What it does
+
+- Adds a **Branch Diff** view to the Source Control panel.
+- Lists every file that differs from the base: committed, staged, unstaged and (optionally) untracked files.
+- Status letters and colours match Git's (A/M/D/R/U), plus `+added −deleted` line counts.
+- Click a file to open VS Code's native diff: the base version on the left, and your **editable** working file on the right.
+- Use **Open All Changes** to see every diff in one scrolling multi-diff editor. This also works per folder or per repo.
+- Shows the base, the merge-base SHA, ahead/behind (↑/↓) and the file count in the view header.
+- Switch between list and tree view. In tree view, single-child folders are compacted into one row.
+- Supports multi-root workspaces, with one node per repo.
+- Refreshes automatically on save, on file changes, when refs move (fetch, commit, checkout) and when the window regains focus.
+
+## What gets compared
+
+**Left side: the base.** Pick it with **Compare Against…** ($(git-branch) in the toolbar). This is a fuzzy finder with two kinds of entries:
+- **merge-base with origin/main** (the default) shows only your changes, the same set a PR would show.
+- **Branch tips** list every local branch, remote branch and tag, sorted by most recent commit. Picking one compares against that branch's latest commit. Each branch also has a merge icon, which compares against the merge-base with that branch instead.
+
+  You can also type any ref or SHA and press Enter.
+
+**Right side: what you compare.** Switch it with the toolbar button:
+- **Working tree** (the default) includes committed, staged, unstaged and untracked changes. The right side of each diff is editable.
+- **HEAD** includes committed changes only and ignores local changes. The right side is read-only.
+
+## Other toolbar commands
+
+- **Open All Changes** opens the multi-diff editor.
+- **Fetch Base Remote** runs `git fetch <remote>` for the base ref's remote.
+- **View as Tree / List**
+- **Refresh**
+
+## Settings
+
+- `branchDiff.baseRef`: default `origin/main`
+- `branchDiff.compareMode`: `mergeBase` | `direct` (the default for new workspaces)
+- `branchDiff.target`: `worktree` | `head`
+- `branchDiff.includeUntracked`: default `true`
+- `branchDiff.viewAsTree`: default `false`
+
+## Install
+
+```
+code --install-extension branch-diff-0.2.1.vsix
+```
+
+You can also go to Extensions → `…` → *Install from VSIX…*. It needs VS Code 1.86 or later and `git` on your PATH.
+
+The extension has no dependencies. It is plain JavaScript in `extension.js` (UI) and `lib.js` (git logic). To rebuild it, run `npx @vscode/vsce package`.

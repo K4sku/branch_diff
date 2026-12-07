@@ -1,0 +1,39 @@
+name: Publish
+
+# Push a tag like v0.3.0 (must match package.json "version") to publish.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # required for Marketplace Trusted Publishing (OIDC)
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version v$v"; exit 1
+          fi
+
+      - name: Package
+        run: npx -y @vscode/vsce package --allow-missing-repository -o branch-diff.vsix
+
+      - name: Publish to VS Code Marketplace
+        run: npx -y @vscode/vsce publish --oidc --packagePath branch-diff.vsix
+
+      - name: Publish to Open VSX (Cursor, VSCodium, …)
+        if: env.OVSX_PAT != ''
+        run: npx -y ovsx publish branch-diff.vsix -p "$OVSX_PAT"

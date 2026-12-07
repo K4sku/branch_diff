@@ -1,0 +1,250 @@
+{
+  "name": "branch-diff",
+  "displayName": "Branch Diff",
+  "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
+  "version": "0.2.1",
+  "publisher": "K4sku",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.86.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "branch",
+    "compare",
+    "origin/main",
+    "pull request"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "branchDiff.changes",
+          "name": "Branch Diff",
+          "icon": "$(git-compare)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "branchDiff.refresh",
+        "title": "Refresh",
+        "category": "Branch Diff",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "branchDiff.fetch",
+        "title": "Fetch Base Remote",
+        "category": "Branch Diff",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "branchDiff.pickBase",
+        "title": "Compare Against…",
+        "category": "Branch Diff",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "branchDiff.openAll",
+        "title": "Open All Changes",
+        "category": "Branch Diff",
+        "icon": "$(diff-multiple)"
+      },
+      {
+        "command": "branchDiff.viewAsTree",
+        "title": "View as Tree",
+        "category": "Branch Diff",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "branchDiff.viewAsList",
+        "title": "View as List",
+        "category": "Branch Diff",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "branchDiff.openDiff",
+        "title": "Open Diff",
+        "category": "Branch Diff",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "branchDiff.openFile",
+        "title": "Open File",
+        "category": "Branch Diff",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "branchDiff.copyPath",
+        "title": "Copy Relative Path",
+        "category": "Branch Diff"
+      },
+      {
+        "command": "branchDiff.targetHead",
+        "title": "Committed Only (compare HEAD, ignore local changes)",
+        "category": "Branch Diff",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "branchDiff.targetWorktree",
+        "title": "Include Local Changes (compare working tree)",
+        "category": "Branch Diff",
+        "icon": "$(edit)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "branchDiff.openAll",
+          "when": "view == branchDiff.changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "branchDiff.pickBase",
+          "when": "view == branchDiff.changes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "branchDiff.targetHead",
+          "when": "view == branchDiff.changes && branchDiff.target != head",
+          "group": "navigation@2"
+        },
+        {
+          "command": "branchDiff.targetWorktree",
+          "when": "view == branchDiff.changes && branchDiff.target == head",
+          "group": "navigation@2"
+        },
+        {
+          "command": "branchDiff.fetch",
+          "when": "view == branchDiff.changes",
+          "group": "navigation@3"
+        },
+        {
+          "command": "branchDiff.viewAsTree",
+          "when": "view == branchDiff.changes && !branchDiff.viewAsTree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "branchDiff.viewAsList",
+          "when": "view == branchDiff.changes && branchDiff.viewAsTree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "branchDiff.refresh",
+          "when": "view == branchDiff.changes",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "branchDiff.openFile",
+          "when": "view == branchDiff.changes && viewItem == file",
+          "group": "inline"
+        },
+        {
+          "command": "branchDiff.openAll",
+          "when": "view == branchDiff.changes && viewItem =~ /^(folder|repo)$/",
+          "group": "inline"
+        },
+        {
+          "command": "branchDiff.openDiff",
+          "when": "view == branchDiff.changes && viewItem =~ /^file/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "branchDiff.openFile",
+          "when": "view == branchDiff.changes && viewItem =~ /^file/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "branchDiff.copyPath",
+          "when": "view == branchDiff.changes && viewItem =~ /^file/",
+          "group": "2_copy"
+        },
+        {
+          "command": "branchDiff.openAll",
+          "when": "view == branchDiff.changes && viewItem =~ /^(folder|repo)$/",
+          "group": "1_open"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "branchDiff.openDiff",
+          "when": "false"
+        },
+        {
+          "command": "branchDiff.openFile",
+          "when": "false"
+        },
+        {
+          "command": "branchDiff.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "branchDiff.viewAsTree",
+          "when": "false"
+        },
+        {
+          "command": "branchDiff.viewAsList",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Branch Diff",
+      "properties": {
+        "branchDiff.baseRef": {
+          "type": "string",
+          "default": "origin/main",
+          "description": "Default ref to compare against. Can be overridden per workspace with 'Change Base Ref…'."
+        },
+        "branchDiff.compareMode": {
+          "type": "string",
+          "enum": [
+            "mergeBase",
+            "direct"
+          ],
+          "enumDescriptions": [
+            "Compare against the merge-base of HEAD and the base ref (what a pull request shows: only your changes).",
+            "Compare directly against the tip of the base ref (also shows changes made on the base since you branched)."
+          ],
+          "default": "mergeBase",
+          "description": "Default comparison (can be changed per workspace via \"Compare Against…\")."
+        },
+        "branchDiff.includeUntracked": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include untracked (new, not yet git-added) files."
+        },
+        "branchDiff.viewAsTree": {
+          "type": "boolean",
+          "default": false,
+          "description": "Default layout: folder tree instead of a flat list."
+        },
+        "branchDiff.target": {
+          "type": "string",
+          "enum": [
+            "worktree",
+            "head"
+          ],
+          "enumDescriptions": [
+            "Working tree: committed + staged + unstaged + untracked changes.",
+            "HEAD: committed changes only, local changes ignored."
+          ],
+          "default": "worktree",
+          "description": "What to compare against the base."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx -y @vscode/vsce package --allow-missing-repository"
+  }
+}
