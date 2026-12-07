@@ -4,6 +4,7 @@
   "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
   "version": "0.3.1",
   "publisher": "K4sku",
+  "icon": "images/icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.86.0"
