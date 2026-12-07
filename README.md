@@ -1,4 +1,4 @@
-# Branch Diff
+# Base Diff
 
 Compare your **working tree** to `origin/main` (or any ref) and see every changed file with its diff. No account and no paid tier.
 
@@ -10,7 +10,7 @@ https://cap.cklos.com/s/w7qs0ckbc42e5v7
 
 ## What it does
 
-- Adds a **Branch Diff** view to the Source Control panel.
+- Adds a **Base Diff** view to the Source Control panel.
 - Lists every file that differs from the base: committed, staged, unstaged and (optionally) untracked files.
 - Status letters and colours match Git's (A/M/D/R/U), plus `+added −deleted` line counts.
 - Click a file to open VS Code's native diff: the base version on the left, and your **editable** working file on the right.
@@ -50,7 +50,7 @@ https://cap.cklos.com/s/w7qs0ckbc42e5v7
 ## Install
 
 ```
-code --install-extension branch-diff-0.2.1.vsix
+code --install-extension base-diff-0.3.1.vsix
 ```
 
 You can also go to Extensions → `…` → *Install from VSIX…*. It needs VS Code 1.86 or later and `git` on your PATH.

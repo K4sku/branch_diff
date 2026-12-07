@@ -1,6 +1,6 @@
 {
-  "name": "branch-diff",
-  "displayName": "Branch Diff",
+  "name": "base-diff",
+  "displayName": "Base Diff",
   "description": "Compare your working tree to origin/main (or any ref): list changed files and open diffs. Free, no accounts, no upsell.",
   "version": "0.3.1",
   "publisher": "K4sku",
@@ -27,7 +27,7 @@
       "scm": [
         {
           "id": "branchDiff.changes",
-          "name": "Branch Diff",
+          "name": "Base Diff",
           "icon": "$(git-compare)"
         }
       ]
@@ -36,66 +36,66 @@
       {
         "command": "branchDiff.refresh",
         "title": "Refresh",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(refresh)"
       },
       {
         "command": "branchDiff.fetch",
         "title": "Fetch Base Remote",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(cloud-download)"
       },
       {
         "command": "branchDiff.pickBase",
         "title": "Compare Against…",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(git-branch)"
       },
       {
         "command": "branchDiff.openAll",
         "title": "Open All Changes",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(diff-multiple)"
       },
       {
         "command": "branchDiff.viewAsTree",
         "title": "View as Tree",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(list-tree)"
       },
       {
         "command": "branchDiff.viewAsList",
         "title": "View as List",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(list-flat)"
       },
       {
         "command": "branchDiff.openDiff",
         "title": "Open Diff",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(diff)"
       },
       {
         "command": "branchDiff.openFile",
         "title": "Open File",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(go-to-file)"
       },
       {
         "command": "branchDiff.copyPath",
         "title": "Copy Relative Path",
-        "category": "Branch Diff"
+        "category": "Base Diff"
       },
       {
         "command": "branchDiff.targetHead",
         "title": "Committed Only (compare HEAD, ignore local changes)",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(git-commit)"
       },
       {
         "command": "branchDiff.targetWorktree",
         "title": "Include Local Changes (compare working tree)",
-        "category": "Branch Diff",
+        "category": "Base Diff",
         "icon": "$(edit)"
       }
     ],
@@ -198,7 +198,7 @@
       ]
     },
     "configuration": {
-      "title": "Branch Diff",
+      "title": "Base Diff",
       "properties": {
         "branchDiff.baseRef": {
           "type": "string",
