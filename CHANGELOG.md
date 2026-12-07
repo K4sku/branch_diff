@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+- Renamed to Base Diff.
+- Added an extension icon.
+
 ## 0.3.1
 - Default base is the remote's default branch (origin/HEAD), falling back to origin/main.
 - Fix: pressing Enter in "Compare Against…" after typing a ref no longer applies the merge-base row instead.
